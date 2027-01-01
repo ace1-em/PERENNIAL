@@ -45,19 +45,19 @@
   $('play').onclick = function () {
     $('play').style.display = 'none'; $('bar').style.display = 'block'; $('say').textContent = 'Loading. The first time takes a little while.';
     var s = document.createElement('script');
-    s.src = 'Build/900bede262eb404d61050f3d0676f0fa.loader.js';
+    s.src = 'Build/5e953477990ed82eb7840b4ff43b2df9.loader.js';
     s.onerror = function () { $('say').textContent = 'The game could not be loaded. Check your connection and reload the page.'; };
     s.onload = function () {
       createUnityInstance($('game'), {
-        dataUrl: 'Build/334dfbf9378fff85c930cba5c649b5f8.data.unityweb',
+        dataUrl: 'Build/3c9541233d84de59bafb875b4caa0237.data.unityweb',
         frameworkUrl: 'Build/1537a22fd9b3dcf0be36034555067aa2.framework.js.unityweb',
-        codeUrl: 'Build/a3b2891c07aeab8c7dbabebc54bddfca.wasm.unityweb',
+        codeUrl: 'Build/acbf52e1eb06e79c1a35a852137b9c53.wasm.unityweb',
         streamingAssetsUrl: 'StreamingAssets',
         companyName: "Ace Studios",
         productName: "PERENNIAL",
         productVersion: "1.0.0",
         autoSyncPersistentDataPath: true,
-        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 2.5 : 2),
         showBanner: function (m, t) { console[t === 'error' ? 'error' : 'warn'](m); }
       }, function (p) { $('fill').style.width = (100 * p) + '%'; }).then(function (u) {
         window.perennial = location.hostname === 'localhost' ? u : undefined;
