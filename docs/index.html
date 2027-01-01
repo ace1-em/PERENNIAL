@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, noimageindex, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>PERENNIAL</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d0f2b'/><circle cx='16' cy='17' r='8' fill='%23e39a4e'/><rect y='21' width='32' height='11' fill='%230b0710'/></svg>">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0710; overflow: hidden; color: #f4ead9; font-family: "Helvetica Neue", Arial, sans-serif; -webkit-user-select: none; user-select: none; touch-action: none; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: #0b0710; }
+  #front { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(#150c26 0%, #3a1a3c 46%, #a4503a 74%, #1a0d14 74.3%, #0b0710 100%); transition: opacity .9s; }
+  #front.gone { opacity: 0; pointer-events: none; }
+  h1 { margin: 0; font-weight: 300; font-size: clamp(30px, 7vw, 76px); letter-spacing: .32em; text-indent: .32em; }
+  .under { margin: 1em 0 3.2em; font-size: 12px; letter-spacing: .34em; text-indent: .34em; opacity: .65; }
+  button { font: inherit; color: inherit; cursor: pointer; background: rgba(10,6,16,.35); border: 1px solid rgba(244,234,217,.55); border-radius: 40px; padding: 15px 48px; font-size: 15px; letter-spacing: .3em; text-indent: .3em; }
+  button:hover, button:focus-visible { background: #e39a4e; border-color: #e39a4e; color: #1a0d14; outline: none; }
+  #bar { display: none; width: min(300px, 60vw); height: 2px; background: rgba(244,234,217,.22); margin: 23px 0; }
+  #fill { width: 0; height: 100%; background: #e39a4e; transition: width .2s; }
+  #say { min-height: 3em; margin-top: 2em; font-size: 13px; line-height: 1.6; opacity: .75; max-width: 34em; padding: 0 20px; }
+  .foot { position: absolute; bottom: 18px; font-size: 11px; opacity: .5; }
+  #turn { display: none; position: fixed; inset: 0; background: #0b0710; align-items: center; justify-content: center; letter-spacing: .1em; }
+  @media (orientation: portrait) and (pointer: coarse) { #turn { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1"></canvas>
+<div id="front">
+  <h1>PERENNIAL</h1>
+  <div class="under">THE YEAR TURNS ANYWAY</div>
+  <button id="play">PLAY</button>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="say">Space or click to leap. Best on a computer, with sound.</div>
+  <div class="foot">&copy; 2026 Ace Studios. All rights reserved.</div>
+</div>
+<div id="turn">Turn your phone sideways</div>
+<script>
+  var $ = function (i) { return document.getElementById(i); };
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  window.addEventListener('keydown', function (e) { if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].indexOf(e.key) >= 0 && e.target !== $('play')) e.preventDefault(); });
+  var framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  if (framed) { $('play').style.display = 'none'; $('say').textContent = 'PERENNIAL can only be played on its own page.'; }
+  $('play').onclick = function () {
+    $('play').style.display = 'none'; $('bar').style.display = 'block'; $('say').textContent = 'Loading. The first time takes a little while.';
+    var s = document.createElement('script');
+    s.src = 'Build/900bede262eb404d61050f3d0676f0fa.loader.js';
+    s.onerror = function () { $('say').textContent = 'The game could not be loaded. Check your connection and reload the page.'; };
+    s.onload = function () {
+      createUnityInstance($('game'), {
+        dataUrl: 'Build/334dfbf9378fff85c930cba5c649b5f8.data.unityweb',
+        frameworkUrl: 'Build/1537a22fd9b3dcf0be36034555067aa2.framework.js.unityweb',
+        codeUrl: 'Build/a3b2891c07aeab8c7dbabebc54bddfca.wasm.unityweb',
+        streamingAssetsUrl: 'StreamingAssets',
+        companyName: "Ace Studios",
+        productName: "PERENNIAL",
+        productVersion: "1.0.0",
+        autoSyncPersistentDataPath: true,
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+        showBanner: function (m, t) { console[t === 'error' ? 'error' : 'warn'](m); }
+      }, function (p) { $('fill').style.width = (100 * p) + '%'; }).then(function (u) {
+        window.perennial = location.hostname === 'localhost' ? u : undefined;
+        $('front').classList.add('gone'); $('game').focus();
+      }).catch(function (m) { $('bar').style.display = 'none'; $('say').textContent = 'The game could not start in this browser. Try the latest Chrome, Edge or Firefox on a computer.'; console.error(m); });
+    };
+    document.body.appendChild(s);
+  };
+</script>
+</body>
+</html>
