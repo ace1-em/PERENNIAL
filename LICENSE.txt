@@ -1,0 +1,16 @@
+PERENNIAL
+Copyright (c) 2026 Ace Studios. All rights reserved.
+
+This is not an open-source project. No licence is granted to anyone.
+
+You may play the game on its official page, and view this repository on GitHub.
+
+Without written permission from the copyright holder you may not:
+  - copy, download for reuse, host, mirror or redistribute the game or any part of it;
+  - take apart, decompile or extract its code, art, sound or music;
+  - use its images, text, characters or name in another work;
+  - use any of it to train a machine learning model;
+  - sell it, or make money from it in any way.
+
+Music in the game was made with Suno. Parts of the game engine belong to Unity
+Technologies and stay under Unity's own terms.
